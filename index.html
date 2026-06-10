@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aghori</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="main">
+        <nav></nav>
+        <!-- main page cards and display -->
+        <section class="allElems">
+            <div class="todo elem" id="0">
+                <img src="/public/todo.avif" alt="">
+                <h2>To Do List</h2>
+            </div>
+            <div class="daily elem" id="1">
+                <img src="/public/daily-p.avif" alt="">
+                <h2>Daily Planner</h2>
+            </div>
+            <div class="motivation elem" id="2">
+                <img src="/public/motiv.avif" alt="">
+                <h2>Motivation</h2>
+            </div>
+            <div class="pomodoro elem" id="3">
+                <img src="/public/pomo.avif" alt="">
+                <h2>Pomodoro Timer</h2>
+            </div>
+            <div class="dailygoal elem" id="4">
+                <img src="/public/daily-g.avif" alt="">
+                <h2>Daily Goals</h2>
+            </div>
+        </section>
+
+
+        <!-- individual page content -->
+         <!-- page1 -->
+        <section class="fullElem todo-fullpage">
+            <button class="back" id="0">CLOSE</button>
+           <div class="todo-header">
+                <h2>Your Personalised TASK List</h2>
+                <!-- <img src="./public/p1-top.png" alt=""> -->
+            </div>
+
+            <div class="todo-container">
+                <div class="addTask">
+                    <form >
+                        <input type="text" id="task-input" placeholder="Enter task" >
+                        <textarea name="" placeholder="Enter Details" id=""></textarea>
+                       <div class="mark-imp">
+                         <input type="checkbox" name="checkbox" id="checkbox">
+                         <label for="checkbox">Mark as important</label>
+                       </div>
+                        <button type="submit" class="addTaskBtn">ADD Task</button>
+                    </form>
+                </div>
+                <div class="allTask"></div>
+            </div>
+        </section>
+
+        <!-- page2 -->
+        <section class="fullElem dailyPlanner-fullpage">
+            <button class="back" id="1">CLOSE</button>
+            <h2>Plan Your Day </h2>
+
+            <div class="day-planner">
+                
+            </div>
+        </section>
+
+        <!-- page3 -->
+        <section class="fullElem Motivation-fullpage">
+            <button class="back" id="2">CLOSE</button>
+            <h2>Motivational Quote</h2>
+        </section>
+
+        <!-- page4 -->
+        <section class="fullElem PomodoroTier-fullpage">
+            <button class="back" id="3">CLOSE</button>
+            <h2>Pomodoro Timer</h2>
+        </section>
+
+        <!-- page5 -->
+        <section class="fullElem DailyGoals-fullpage">
+            <button class="back" id="4">CLOSE</button>
+            <h2>Daily Goals</h2>
+        </section>
+
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>

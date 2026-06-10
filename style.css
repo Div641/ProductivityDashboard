@@ -1,0 +1,331 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body,html {
+    height:100%;
+    width:100%;
+}
+
+
+/* all basic repetetive styles and colors */
+
+
+:root {
+    /* FONTS */
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+  --font-luxury: 'Cormorant Garamond', serif;
+  --font-ui: 'Manrope', sans-serif;
+  
+
+  /* BACKGROUNDS */
+  --bg-primary: #F6F0E7;
+  --bg-secondary: #FFF9F2;
+  --bg-card: #FFFDF8;
+  --bg-sidebar: #0F2344;
+  --bg-soft-pink: #F7E3E8;
+  --bg-muted-gold: #EFE4CF;
+
+  /*TEXT  */
+  --text-primary: #1D2B45;
+  --text-secondary: #5F6775;
+  --text-light: #F8F4EC;
+  --text-muted: #9A9287;
+
+  /*  ACCENTS */
+  --accent-navy: #102A52;
+  --accent-rose: #C86B85;
+  --accent-pink: #E9B7C5;
+  --accent-gold: #C9A46A;
+  --accent-pearl: #F3E7D3;
+
+  /* FLORAL COLORS */
+  --floral-red: #9E2F45;
+  --floral-pomegranate: #B43A4A;
+  --floral-leaf: #7D8F63;
+  --floral-soft-leaf: #B7C39F;
+
+  /*BORDERS */
+  --border-light: #E8DCCA;
+  --border-gold: #D9BC8C;
+  --border-soft: #EFE7DB;
+
+  /*STATUS */
+  --success: #8AA06F;
+  --warning: #D4A55A;
+  --danger: #B85162;
+  --info: #7A8DB3;
+
+  /*SHADOWS */
+  --shadow-soft: rgba(33, 28, 24, 0.06);
+  --shadow-card: rgba(15, 35, 68, 0.08);
+}
+
+
+/* ---------CONTENT------- */
+
+#main {
+    height:100%;
+    width:100%;
+    font-size:2rem;
+    font-family:var(--font-heading);
+    background-color:var(--bg-primary);
+    color:var(--text-primary);
+}  
+
+nav{
+    position: fixed;
+    width: 100%;
+    height: 60px;
+    background-color: var(--bg-sidebar);
+}
+
+/* main page pr saare cards */
+
+section.allElems{
+    height: 100%;
+    width: 100%;
+    padding: 45px;
+    padding-top: 80px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    gap:25px;
+    position: absolute;
+}
+
+.elem {
+    height:400px;
+    width:250px;
+    background: var(--bg-sidebar);
+    color: var(--text-light);
+    box-shadow: 12px 17px 51px rgba(0,0,0,0.25);
+    backdrop-filter: blur(4px);
+    border-radius: 10px;
+    font-size: 20px; 
+    overflow: hidden;
+    position: relative;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.elem:active{
+     scale: 0.98;
+     transform: scale(0.95) rotateZ(1.7deg);
+}
+
+.elem:hover {
+    border:1px solid var(--accent-navy);
+    transform: scale(1.05);
+}
+
+.elem img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.elem h2{
+    position: absolute;
+    bottom: 5%;
+    right: 5%;
+}
+
+/* har page ka apna content hoga but un sab ka same wala part */
+.fullElem {
+    height: 100%;
+    width: 100%;
+    background-color: var(--accent-pink);
+    padding: 40px;
+    display: none;
+    position: absolute;
+}
+
+.back{
+    border: none;
+    outline: none;
+    left:95%;
+    bottom:4%;
+    background-color: var(--floral-pomegranate);
+    padding: 10px 20px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    border-radius: 5px;
+    transition: all ease 0.1s;
+    box-shadow: 0px 5px 0px 0px var(--floral-red);
+    position: relative;
+    cursor: pointer;
+}
+
+.back:active {
+  transform: translateY(5px);
+  box-shadow: 0px 0px 0px 0px #a29bfe;
+}
+
+/* -----------------TO-DO PAGE----------------- */
+
+
+
+.todo-fullpage h2{
+    font-size: 70px;
+}
+
+.todo-fullpage .todo-container{
+    height: 70%;
+    width: 100%;
+    margin-top: 40px;
+    /* background-color: var(--bg-muted-gold); */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.todo-fullpage .todo-container .addTask{
+    height: 100%;
+    width: 40%;
+    background-color: var(--bg-primary);
+    border-radius: 20px;
+    border: var(--accent-navy) solid 1px;
+}
+
+.todo-fullpage .todo-container .allTask{
+    height: 100%;
+    width: 58%;
+    background-color: var(--bg-primary);
+    border-radius: 20px;
+    border: var(--accent-navy) solid 1px;
+}
+
+.todo-fullpage .todo-container .addTask form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px;
+}
+
+.todo-fullpage .todo-container .addTask input#task-input{
+    padding: 10px 20px;
+    width: 100%;
+    font-size: 15px;
+    background-color: var(--bg-card);
+    border: none;
+    border-radius: 5px;
+    outline: none;
+    margin-bottom: 20px;
+    font-family: var(--font-body);
+}
+
+.todo-fullpage .todo-container .addTask textarea{
+    padding: 10px 20px;
+    width: 100%;
+    font-size: 15px;
+    background-color: var(--bg-card);
+    border: none;
+    border-radius: 5px;
+    outline: none;
+    margin-bottom: 20px;
+    font-family: var(--font-body);
+}
+
+.todo-fullpage .todo-container .addTask button{
+    padding: 10px 20px;
+    width: 100%;
+    font-size: 15px;
+    background-color: var(--bg-soft-pink);
+    color: var(--text-secondary);
+    border: none;
+    border-radius: 5px;
+    outline: none;
+    margin-bottom: 20px;
+    transition: all ease 0.1s;
+    box-shadow: 0px 5px 5px 0px var(--accent-pink);
+}
+
+.todo-fullpage .todo-container .addTask button:active{
+    transform: translateY(5px);
+    box-shadow: 0px 0px 0px 0px var(--accent-pink);
+}
+
+.addTask label{
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.addTask form .mark-imp {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 6px 0;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+.mark-imp input{
+    width: fit-content;
+    padding: 10px;
+   
+}
+
+.task{
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+    /* background-color: --; */
+    padding: 10px 15px;
+    overflow: auto;
+}
+
+.allTask h5{
+    background-color: var(--bg-card);
+    font-size: 30px;
+    width: 90%;
+    margin: 8px;
+    padding: 6px;
+    justify-content: space-between;
+    border-radius: 5px;
+    gap: 10px;
+}
+
+.task span{
+    color: var(--floral-red);
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 15px;
+    margin: 8px;
+    padding: 6px;
+}
+
+.allTask button {
+    padding: 5px 6px;
+    color: var(--accent-pearl);
+    background-color: var(--floral-leaf);
+    font-size: 15px;
+    border: none;
+    border-radius: 5px;
+    margin: 8px;
+}
+
+.allTask button:active {
+    transform: translateY(3px);
+    box-shadow: 0px 0px 0px 0px var(--floral-leaf);
+}
+
+
+/* -----------------DAILY PLANNER PAGE----------------- */ 
+
+
+
+.fullElem dailyPlanner-fullpage{
+    display: block;
+}
+
+.fullElem h2{
+    font-size: 70px;
+}
