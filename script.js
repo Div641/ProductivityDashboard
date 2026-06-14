@@ -41,7 +41,7 @@ function todoList(){
     // }
 
     function renderTask(){
-        var sum='';
+        let sum='';
         let allTask=document.querySelector('.allTask ');
 
         currTask.forEach(function(elem,idx){
@@ -97,4 +97,34 @@ todoList();
 
 //---------DAILY PLANNER PAGE-----------
 
+ function dailyPlanner(){
+    var hours=Array.from({length:18},(elem,idx)=>`${6+idx}:00 - ${7+idx}:00`)
  
+    var dayPlanData=JSON.parse(localStorage.getItem('dayPlanData')) || {}
+    
+    var dayPlanner = document.querySelector('.day-planner');
+    
+    var wholeDaySum=''
+    hours.forEach(function(elem,idx) {
+        
+        var savedData= dayPlanData[idx] || '';
+        
+        wholeDaySum += `<div class="time-slots">
+        <p>${elem}</p>
+        <input id=${idx} type="text" placeholder="..." value="${savedData}" autoComplete="off">
+        </div>`
+        })
+        
+        var dayPlannerInput=document.querySelectorAll('.day-planner .time-slots input');
+        
+    dayPlanner.innerHTML= wholeDaySum;
+
+    dayPlannerInput.forEach(function(elem){
+        elem.addEventListener('input', function(){
+            dayPlanData[elem.id]= elem.value;
+            localStorage.setItem('dayPlanData', JSON.stringify(dayPlanData));
+        })
+    })
+ }
+
+ dailyPlanner();
