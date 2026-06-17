@@ -386,6 +386,30 @@ section.allElems{
 
 /* -----------------MOTIVATIONAL QUOTE PAGE-----------------  */
 
+.Motivation-fullpage h2{
+    font-size: 70px;
+}
+
+.not-wrapper {
+  position: absolute;
+  width: 80%;
+  height: 80%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  left: 10%;
+  background: radial-gradient(
+    circle at center,
+    var(--accent-pearl) 0%,
+    var(--bg-muted-gold) 45%,
+    var(--border-gold) 100%
+);
+  border-radius: 1rem;
+  border-radius: 50%;
+  filter: blur(20px);
+}
+
 .notification {
   display: flex;
   flex-wrap: wrap;
@@ -394,11 +418,10 @@ section.allElems{
   overflow: auto;
   isolation: isolate;
   position: relative;
-  width: 33%;
+  width: 25%;
   height: 70%;
-  background: #29292c;
+  background: var(--accent-pink);
   border-radius: 1rem;
-  overflow: hidden;
   font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
   font-size: 16px;
   --gradient: linear-gradient(
@@ -408,8 +431,10 @@ section.allElems{
     var(--border-gold) 100%
 );
   --color: var(--floral-leaf);
-  left:25%;
+  left:37%;
+  top: 5%;
   margin-top: 35px;
+  box-shadow: 0px 5px 10px 0px var(--accent-pink);
 }
 
 .notification:before {
@@ -418,7 +443,8 @@ section.allElems{
   inset: 0.0625rem;
   border-radius: 0.9375rem;
   background: var(--bg-muted-gold);
-  z-index: 2
+  z-index: 2;
+  /* filter: blur(20px); */
 }
 
 .notification:after {
@@ -428,7 +454,7 @@ section.allElems{
   inset: 0.65rem auto 0.65rem 0.5rem;
   border-radius: 0.125rem;
   background: var(--gradient);
-  transition: transform 300ms ease;
+  transition: revert ease 700ms;
   z-index: 4;
 }
 
@@ -440,7 +466,7 @@ section.allElems{
   color: var(--color);
   padding: 0.65rem 0.25rem 0.4rem 1.25rem;
   font-weight: 500;
-  font-size: 1.1rem;
+  font-size: 1.5rem;
   transition: transform 300ms ease;
   z-index: 5;
 }
@@ -450,14 +476,17 @@ section.allElems{
 }
 
 .notibody {
-  color: #99999d;
+  color: var(--text-secondary);
   padding: 0 1.25rem;
   transition: transform 300ms ease;
   z-index: 5;
+  padding: 20px;
+  margin: 20px;
+  position: relative;
 }
 
-.notification:hover .notibody {
-  transform: translateX(0.25rem)
+.notification:hover .quote-content {
+    transform: translateX(0.3rem);
 }
 
 .notiglow,
@@ -468,7 +497,9 @@ section.allElems{
   transform: translate(-50%, -50%);
   background: radial-gradient(circle closest-side at center, white, transparent);
   opacity: 0;
-  transition: opacity 300ms ease;
+  left: 50%;
+  top: 50%;
+  transition: translate(-50%,-50%);
 }
 
 .notiglow {
@@ -480,7 +511,7 @@ section.allElems{
 }
 
 .notification:hover .notiglow {
-  opacity: 0.1
+  opacity: 0.6
 }
 
 .notification:hover .notiborderglow {
@@ -496,4 +527,129 @@ section.allElems{
   text-align: center;
   font-size: 0.9rem;
   width: 75%;
+}
+
+.notibody img{
+    opacity: 0.4;
+    position: absolute;
+    bottom: 98%;
+    left: 67%;
+    transform: none !important;
+}
+
+
+.notibody h3 {
+    font-family: var(--font-ui);
+    font-size: 1.2rem;
+    padding-bottom: 15px;
+}
+
+/* -----------------POMODORO TIMER PAGE----------------- */
+
+.PomodoroTimer-fullpage {
+    display: block;
+}
+
+.pomo-timer {
+    height: 50vh;
+    width: 50vh;
+    background:var(--bg-muted-gold) ;
+    position: relative;
+    top: 36%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    border-radius: 15px;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    border:var(--accent-gold) solid 3px;
+    
+}
+
+.bottom {
+    height: 12px;
+    width:50vh;
+    background: var(--accent-gold);
+    position: relative;
+    top: 12%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    border-radius: 12px;
+    
+}
+
+.top-bar {
+    position: relative;
+    height: 50px;
+    width: 300px;
+    margin-top:10px;
+    background:var(--accent-pink);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    border-radius: 32px;
+    margin:17px;
+}
+
+.top-bar button{
+    background: transparent;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    border-radius:  20px;
+    color: var(--text-secondary);
+    font-weight: 530;
+    cursor:pointer;
+    padding: 6px 12px;
+    transition: all 0.3s ease;
+}
+
+.top-bar button:hover, .top-bar button.active{
+    background: var(--bg-secondary);
+    color:var(--text-primary);
+    box-shadow: 0 2px 6px var(--bg-muted-gold);
+    transition: all ease 0.3s;
+}
+
+.top-bar button:active{
+    scale:0.9;
+}
+
+.pomo-timer .centre{
+    height:22vh ;
+    width: 22vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:var(--accent-pink);
+    border-radius: 10px;
+    box-shadow: 0px 5px 6px 0px var(--danger);
+    opacity: 70%;
+    margin: 10px;
+}
+
+.pomo-timer .centre h3{
+    font-family: var(--font-ui);
+}
+
+.pomo-timer .btns{
+    display: flex;
+    transition: all ease 0.3s;
+    gap: 25px;
+    padding: 20px;
+    margin: 20px;
+}
+
+.pomo-timer .btns button{
+    background: var(--accent-pink);
+    border: 1px solid var(--accent-rose);
+    box-shadow: 0 2px 2px 0 var(--danger);
+    padding: 8px;
+    border-radius: 10px;
+}
+
+
+.pomo-timer .btns button:active {
+    scale:0.9;
 }

@@ -128,3 +128,150 @@ todoList();
  }
 
  dailyPlanner();
+
+ //---------MOTIVATIONAL QUOTE PAGE-----------
+
+function motivationContent() {
+    var Mquote= document.querySelector('.notibody h3');
+    var Mauthor= document.querySelector('.notibody h4');
+
+    async function fetchQuote() {
+        try{
+            let quote =await fetch("https://dummyjson.com/quotes/random")
+            let quoteData= await quote.json();
+
+            Mquote.innerHTML= quoteData.quote;
+            Mauthor.innerHTML= quoteData.author;
+        } catch(err) {
+            console.error(err);
+        }
+    }
+
+    fetchQuote();
+}
+
+motivationContent();
+
+//---------POMODORO TIMER PAGE-------------
+
+function pomodoro(){
+    let timeLeft = 25 * 60;
+
+var timer= document.querySelector(".pomo-timer .centre h3");
+var pomodoro= document.querySelector(".pomo-timer .top-bar .pomo");
+var shortBreak= document.querySelector(".pomo-timer .top-bar .sBreak");
+var longBreak= document.querySelector(".pomo-timer .top-bar .lBreak");
+
+pomodoro.addEventListener("click", () => {
+    timeLeft = 25 * 60;
+    timer.innerHTML = "25:00";
+});
+
+shortBreak.addEventListener("click", () => {
+    timeLeft = 5 * 60;
+    timer.innerHTML = "05:00";
+});
+
+longBreak.addEventListener("click", () => {
+    timeLeft = 15 * 60;
+    timer.innerHTML = "15:00";
+});
+
+const buttons = document.querySelectorAll(".top-bar button");
+
+buttons.forEach(button => {
+    button.addEventListener("click", () => {
+        buttons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+    });
+});
+
+const startBtn = document.querySelector(".start");
+const pauseBtn = document.querySelector(".pause");
+const resetBtn = document.querySelector(".reset");
+
+let interval = null;
+
+// Display timer in mm:ss format
+function updateDisplay() {
+    let minutes = Math.floor(timeLeft / 60);
+    let seconds = timeLeft % 60;
+
+    timer.textContent =
+        String(minutes).padStart(2, "0") +
+        ":" +
+        String(seconds).padStart(2, "0");
+}
+
+// Start timer
+startBtn.addEventListener("click", () => {
+
+    // Prevent multiple intervals
+    if (interval) return;
+
+    interval = setInterval(() => {
+
+        if (timeLeft > 0) {
+            timeLeft--;
+            updateDisplay();
+        } else {
+            clearInterval(interval);
+            interval = null;
+        }
+
+    }, 1000);
+
+});
+
+
+pauseBtn.addEventListener("click", () => {
+    clearInterval(interval);
+    interval = null;
+});
+
+
+resetBtn.addEventListener("click", () => {
+
+    clearInterval(interval);
+    interval = null;
+
+    if (pomodoro.classList.contains("active")) {
+        timeLeft = 25 * 60;
+    }
+    else if (shortBreak.classList.contains("active")) {
+        timeLeft = 5 * 60;
+    }
+    else if (longBreak.classList.contains("active")) {
+        timeLeft = 15 * 60;
+    }
+
+    updateDisplay();
+});
+
+//if a timer is running and the user switches the tab, it should reset and stop 
+
+pomodoro.addEventListener("click", () => {
+    clearInterval(interval);
+    interval = null;
+    timeLeft = 25 * 60;
+    updateDisplay();
+});
+
+shortBreak.addEventListener("click", () => {
+    clearInterval(interval);
+    interval = null;
+    timeLeft = 5 * 60;
+    updateDisplay();
+});
+
+longBreak.addEventListener("click", () => {
+    clearInterval(interval);
+    interval = null;
+    timeLeft = 15 * 60;
+    updateDisplay();
+});
+
+
+}
+
+pomodoro();
